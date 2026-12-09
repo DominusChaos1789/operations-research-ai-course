@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orlib"
+version = "1.0.0"
+description = "Teaching library for the course 'Operations Research with Python and AI'"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pulp>=2.8,<4",
+    "networkx>=3.2",
+    "matplotlib>=3.8",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+ai = ["anthropic>=0.80"]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["orlib"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning:pulp.*"]

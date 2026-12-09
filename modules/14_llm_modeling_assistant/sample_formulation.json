@@ -1,0 +1,22 @@
+{
+  "sense": "maximize",
+  "objective_description": "Weekly profit in dollars",
+  "objective": [
+    {"variable": "lager", "coefficient": 90},
+    {"variable": "ipa", "coefficient": 130}
+  ],
+  "variables": [
+    {"name": "lager", "description": "Barrels of lager produced this week", "lower": 0, "upper": null, "integer": false},
+    {"name": "ipa", "description": "Barrels of IPA produced this week", "lower": 0, "upper": null, "integer": false}
+  ],
+  "constraints": [
+    {"name": "brewing_hours", "description": "Brewing capacity", "terms": [{"variable": "lager", "coefficient": 2}, {"variable": "ipa", "coefficient": 3}], "sense": "<=", "rhs": 120},
+    {"name": "bottling_hours", "description": "Bottling capacity", "terms": [{"variable": "lager", "coefficient": 1}, {"variable": "ipa", "coefficient": 2}], "sense": "<=", "rhs": 70},
+    {"name": "ipa_order", "description": "Distributor's minimum IPA order", "terms": [{"variable": "ipa", "coefficient": 1}], "sense": ">=", "rhs": 10},
+    {"name": "storage", "description": "Warehouse holds at most 45 barrels", "terms": [{"variable": "lager", "coefficient": 1}, {"variable": "ipa", "coefficient": 1}], "sense": "<=", "rhs": 45}
+  ],
+  "assumptions": [
+    "Fractional barrels are allowed (barrels can be split across weeks).",
+    "Profit per barrel is constant (no volume discounts)."
+  ]
+}

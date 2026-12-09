@@ -1,0 +1,8 @@
+numpy>=1.26
+scipy>=1.11
+pulp>=2.8,<4  # PuLP 4 replaced the classic LpVariable API
+networkx>=3.2
+matplotlib>=3.8
+pydantic>=2.6
+anthropic>=0.80
+pytest>=8
